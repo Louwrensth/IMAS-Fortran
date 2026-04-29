@@ -1,0 +1,1443 @@
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      <link rel="icon" href="">
+    
+    
+      
+        <title>IDS API - Fortran Access Layer  documentation</title>
+      
+    
+    
+      
+        
+        
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+        <link rel="stylesheet" type="text/css" href="_static/sphinx_immaterial_theme.c7de539845f61a147.min.css" />
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green">
+  
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var key of Object.keys(palette.color))document.body.setAttribute("data-md-color-"+key,palette.color[key])</script>
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#f/_/ids_get" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Fortran Access Layer  documentation" class="md-header__button md-logo" aria-label="Fortran Access Layer  documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Fortran Access Layer  documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              IDS API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <form class="md-header__option" data-md-component="palette">
+        
+          
+          
+          <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+          
+            <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5Z"/></svg>
+            </label>
+          
+        
+          
+          
+          <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_2">
+          
+            <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1Z"/></svg>
+            </label>
+          
+        
+      </form>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/iterorganization/IMAS-Fortran.git" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Access Layer
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Fortran Access Layer  documentation" class="md-nav__button md-logo" aria-label="Fortran Access Layer  documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+    </a>
+    Fortran Access Layer  documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/iterorganization/IMAS-Fortran.git" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Access Layer
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_1" type="checkbox" id="__nav_1" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_1">
+          <span class="md-ellipsis">Contents:<wbr></span>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Contents:" data-md-level="1">
+        <label class="md-nav__title" for="__nav_1">
+          <span class="md-nav__icon md-icon"></span>
+          <span class="md-ellipsis">Contents:<wbr></span>
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="getting_started.html" class="md-nav__link">
+        <span class="md-ellipsis">Getting Started with IMAS-<wbr>Fortran</span>
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="imas.html" class="md-nav__link">
+        <span class="md-ellipsis">IMAS overview</span>
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="using_al.html" class="md-nav__link">
+        <span class="md-ellipsis">Using the IMAS-<wbr>Fortran</span>
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="load_store_ids.html" class="md-nav__link">
+        <span class="md-ellipsis">Loading and storing IMAS data</span>
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="use_ids.html" class="md-nav__link">
+        <span class="md-ellipsis">Use Interface Data Structures</span>
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="imas_uri.html" class="md-nav__link">
+        <span class="md-ellipsis">IMAS Data Entry URIs</span>
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="identifiers.html" class="md-nav__link">
+        <span class="md-ellipsis">Identifiers</span>
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_2" type="checkbox" id="__nav_2" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_2">
+          <span class="md-ellipsis">Examples</span>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Examples" data-md-level="1">
+        <label class="md-nav__title" for="__nav_2">
+          <span class="md-nav__icon md-icon"></span>
+          <span class="md-ellipsis">Examples</span>
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="examples/examples_ToC.html" class="md-nav__link">
+        <span class="md-ellipsis">Basic Examples</span>
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_3" type="checkbox" id="__nav_3" checked>
+      
+      
+      
+        <label class="md-nav__link" for="__nav_3">
+          <span class="md-ellipsis">API documentation</span>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="API documentation" data-md-level="1">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          <span class="md-ellipsis">API documentation</span>
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api_dbentry.html" class="md-nav__link">
+        <span class="md-ellipsis">Data entry API</span>
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          <span class="md-ellipsis">IDS API</span>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="#" class="md-nav__link md-nav__link--active">
+        <span class="md-ellipsis">IDS API</span>
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary">
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_get" class="md-nav__link">
+    <span title="f/_/ids_get (Fortran subroutine)" class="md-ellipsis">ids_<wbr>get</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_get_slice" class="md-nav__link">
+    <span title="f/_/ids_get_slice (Fortran subroutine)" class="md-ellipsis">ids_<wbr>get_<wbr>slice</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_put" class="md-nav__link">
+    <span title="f/_/ids_put (Fortran subroutine)" class="md-ellipsis">ids_<wbr>put</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_put_slice" class="md-nav__link">
+    <span title="f/_/ids_put_slice (Fortran subroutine)" class="md-ellipsis">ids_<wbr>put_<wbr>slice</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_copy" class="md-nav__link">
+    <span title="f/_/ids_copy (Fortran subroutine)" class="md-ellipsis">ids_<wbr>copy</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_deallocate" class="md-nav__link">
+    <span title="f/_/ids_deallocate (Fortran subroutine)" class="md-ellipsis">ids_<wbr>deallocate</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_deallocate_struct" class="md-nav__link">
+    <span title="f/_/ids_deallocate_struct (Fortran subroutine)" class="md-ellipsis">ids_<wbr>deallocate_<wbr>struct</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_is_valid" class="md-nav__link">
+    <span title="f/_/ids_is_valid (Fortran function)" class="md-ellipsis">ids_<wbr>is_<wbr>valid</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_is_defined" class="md-nav__link">
+    <span title="f/_/ids_is_defined (Fortran function)" class="md-ellipsis">ids_<wbr>is_<wbr>defined</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_serialize" class="md-nav__link">
+    <span title="f/_/ids_serialize (Fortran subroutine)" class="md-ellipsis">ids_<wbr>serialize</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_deserialize" class="md-nav__link">
+    <span title="f/_/ids_deserialize (Fortran subroutine)" class="md-ellipsis">ids_<wbr>deserialize</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_validate" class="md-nav__link">
+    <span title="f/_/ids_validate (Fortran subroutine)" class="md-ellipsis">ids_<wbr>validate</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_get_sample" class="md-nav__link">
+    <span title="f/_/ids_get_sample (Fortran subroutine)" class="md-ellipsis">ids_<wbr>get_<wbr>sample</span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api_constants.html" class="md-nav__link">
+        <span class="md-ellipsis">IMAS constants</span>
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api_plugin.html" class="md-nav__link">
+        <span class="md-ellipsis">Plugins API</span>
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+      
+        <input class="md-nav__toggle md-toggle" data-md-toggle="__nav_4" type="checkbox" id="__nav_4" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_4">
+          <span class="md-ellipsis">AL Developer documentation</span>
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="AL Developer documentation" data-md-level="1">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          <span class="md-ellipsis">AL Developer documentation</span>
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="building_installing.html" class="md-nav__link">
+        <span class="md-ellipsis">Building and installing the IMAS-<wbr>Fortran</span>
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="dev_guide.html" class="md-nav__link">
+        <span class="md-ellipsis">IMAS-<wbr>Fortran development guide</span>
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary">
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_get" class="md-nav__link">
+    <span title="f/_/ids_get (Fortran subroutine)" class="md-ellipsis">ids_<wbr>get</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_get_slice" class="md-nav__link">
+    <span title="f/_/ids_get_slice (Fortran subroutine)" class="md-ellipsis">ids_<wbr>get_<wbr>slice</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_put" class="md-nav__link">
+    <span title="f/_/ids_put (Fortran subroutine)" class="md-ellipsis">ids_<wbr>put</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_put_slice" class="md-nav__link">
+    <span title="f/_/ids_put_slice (Fortran subroutine)" class="md-ellipsis">ids_<wbr>put_<wbr>slice</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_copy" class="md-nav__link">
+    <span title="f/_/ids_copy (Fortran subroutine)" class="md-ellipsis">ids_<wbr>copy</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_deallocate" class="md-nav__link">
+    <span title="f/_/ids_deallocate (Fortran subroutine)" class="md-ellipsis">ids_<wbr>deallocate</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_deallocate_struct" class="md-nav__link">
+    <span title="f/_/ids_deallocate_struct (Fortran subroutine)" class="md-ellipsis">ids_<wbr>deallocate_<wbr>struct</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_is_valid" class="md-nav__link">
+    <span title="f/_/ids_is_valid (Fortran function)" class="md-ellipsis">ids_<wbr>is_<wbr>valid</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_is_defined" class="md-nav__link">
+    <span title="f/_/ids_is_defined (Fortran function)" class="md-ellipsis">ids_<wbr>is_<wbr>defined</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_serialize" class="md-nav__link">
+    <span title="f/_/ids_serialize (Fortran subroutine)" class="md-ellipsis">ids_<wbr>serialize</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_deserialize" class="md-nav__link">
+    <span title="f/_/ids_deserialize (Fortran subroutine)" class="md-ellipsis">ids_<wbr>deserialize</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_validate" class="md-nav__link">
+    <span title="f/_/ids_validate (Fortran subroutine)" class="md-ellipsis">ids_<wbr>validate</span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f/_/ids_get_sample" class="md-nav__link">
+    <span title="f/_/ids_get_sample (Fortran subroutine)" class="md-ellipsis">ids_<wbr>get_<wbr>sample</span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset" role="main">
+                  
+
+
+<h1 id="ids-api">IDS API<a class="headerlink" href="#ids-api" title="Permalink to this heading">¶</a></h1>
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_get">
+<em class="property"><span class="pre">subroutine</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_get</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">pulsectx</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">name</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">IDS</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">retstatus</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_get" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read the contents of the an IDS into memory.</p>
+<p>This method fetches the IDS in its entirety, with all time slices it may
+contain. See <a class="reference internal" href="#f/_/ids_get_slice" title="f/_/ids_get_slice"><code class="xref f f-func docutils literal notranslate"><span class="pre">ids_get_slice()</span></code></a> for reading a specific time slice.</p>
+<p>Empty fields within the IDS in the Data Entry are returned with the
+default values indicated in <a class="reference internal" href="use_ids.html#default-values"><span class="std std-ref">Default values</span></a>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pulsectx</strong><em> [</em><em>integer</em><em>,</em><em>in</em><em>]</em> :: Data entry context created with
+<a class="reference internal" href="api_dbentry.html#f/_/imas_open" title="f/_/imas_open"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_open()</span></code></a>, <a class="reference internal" href="api_dbentry.html#f/_/imas_open_env" title="f/_/imas_open_env"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_open_env()</span></code></a> or
+<a class="reference internal" href="api_dbentry.html#f/_/imas_create_env" title="f/_/imas_create_env"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_create_env()</span></code></a></p></li>
+<li><p><strong>name</strong><em> [</em><em>character(*)</em><em>,</em><em>in</em><em>]</em> :: name of the ids with optional occurrence
+number, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;core_profiles&quot;</span></code> (for occurrence 0),
+<code class="docutils literal notranslate"><span class="pre">&quot;core_profiles/1&quot;</span></code> (for occurrence 1)</p></li>
+<li><p><strong>IDS</strong> :: IDS object to fill</p></li>
+</ul>
+</dd>
+<dt class="field-even">Options<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>retstatus</strong><em> [</em><em>integer</em><em>,</em><em>out</em><em>]</em> :: Status code: <code class="docutils literal notranslate"><span class="pre">0</span></code> on success, <code class="docutils literal notranslate"><span class="pre">&lt;0</span></code> on failure</p>
+</dd>
+<dt class="field-odd">Example <span class="colon">:</span></dt>
+<dd class="field-odd"><div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><code><span class="k">program </span><span class="n">load_ids</span>
+<span class="w">    </span><span class="c">! Make the Access Layer available</span>
+<span class="w">    </span><span class="k">use </span><span class="n">ids_routines</span>
+<span class="w">    </span><span class="k">implicit none</span>
+
+<span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="n">status</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">ids_core_profiles</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cp</span><span class="p">,</span><span class="w"> </span><span class="n">cp1</span>
+
+<span class="w">    </span><span class="c">! Open the database entry by providing an IMAS URI</span>
+<span class="w">    </span><span class="k">call </span><span class="n">imas_open</span><span class="p">(</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">        </span><span class="s2">&quot;imas:mdsplus?user=public;pulse=131024;run=41;database=ITER;version=3&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">        </span><span class="n">OPEN_PULSE</span><span class="p">,</span><span class="w"> </span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c">! Load the core_profiles IDS, occurrence 0</span>
+<span class="w">    </span><span class="k">call </span><span class="n">ids_get</span><span class="p">(</span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;core_profiles&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">cp</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c">! Load the core_profiles IDS, occurrence 1</span>
+<span class="w">    </span><span class="k">call </span><span class="n">ids_get</span><span class="p">(</span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;core_profiles/1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">cp1</span><span class="p">)</span>
+
+<span class="k">end program </span><span class="n">load_ids</span>
+</code></pre></div>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_get_slice">
+<em class="property"><span class="pre">subroutine</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_get_slice</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">pulsectx</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">name</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">IDS</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">twant</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">interpol</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">retstatus</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_get_slice" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read a single time slice from an IDS in this Database Entry.</p>
+<p>This method fetches the IDS object with all constant/static data filled.
+The dynamic data is interpolated on the requested time slice. This means
+that the size of the time dimension in the returned data is 1.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pulsectx</strong><em> [</em><em>integer</em><em>,</em><em>in</em><em>]</em> :: Data entry context created with
+<a class="reference internal" href="api_dbentry.html#f/_/imas_open" title="f/_/imas_open"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_open()</span></code></a>, <a class="reference internal" href="api_dbentry.html#f/_/imas_open_env" title="f/_/imas_open_env"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_open_env()</span></code></a> or
+<a class="reference internal" href="api_dbentry.html#f/_/imas_create_env" title="f/_/imas_create_env"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_create_env()</span></code></a></p></li>
+<li><p><strong>name</strong><em> [</em><em>character(*)</em><em>,</em><em>in</em><em>]</em> :: name of the ids with optional occurrence
+number, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;core_profiles&quot;</span></code> (for occurrence 0),
+<code class="docutils literal notranslate"><span class="pre">&quot;core_profiles/1&quot;</span></code> (for occurrence 1)</p></li>
+<li><p><strong>IDS</strong> :: IDS object to fill</p></li>
+<li><p><strong>twant</strong><em> [</em><em>real</em><em>,</em><em>in</em><em>]</em> :: Requested time slice</p></li>
+<li><p><strong>interpol</strong><em> [</em><em>integer</em><em>,</em><em>in</em><em>]</em> :: Interpolation method to use, see <a class="reference internal" href="load_store_ids.html#load-a-single-time-slice-of-an-ids"><span class="std std-ref">Load a single time slice of an IDS</span></a></p></li>
+</ul>
+</dd>
+<dt class="field-even">Options<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>retstatus</strong><em> [</em><em>integer</em><em>,</em><em>out</em><em>]</em> :: Status code: <code class="docutils literal notranslate"><span class="pre">0</span></code> on success, <code class="docutils literal notranslate"><span class="pre">&lt;0</span></code> on failure</p>
+</dd>
+<dt class="field-odd">Example <span class="colon">:</span></dt>
+<dd class="field-odd"><div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><code><span class="k">program </span><span class="n">load_ids_slice</span>
+<span class="w">    </span><span class="c">! Make the Access Layer available</span>
+<span class="w">    </span><span class="k">use </span><span class="n">ids_routines</span>
+<span class="w">    </span><span class="k">implicit none</span>
+
+<span class="k">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ids_int</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="n">status</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">ids_real</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">twant</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">ids_core_profiles</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">cp</span>
+
+<span class="w">    </span><span class="c">! Open the database entry by providing an IMAS URI</span>
+<span class="w">    </span><span class="k">call </span><span class="n">imas_open</span><span class="p">(</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">        </span><span class="s2">&quot;imas:mdsplus?user=public;pulse=131024;run=41;database=ITER;version=3&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">        </span><span class="n">OPEN_PULSE</span><span class="p">,</span><span class="w"> </span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c">! Retrieve the time slice just before t=370 of the core_profiles IDS</span>
+<span class="w">    </span><span class="n">twant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">370</span>
+<span class="w">    </span><span class="k">call </span><span class="n">ids_get_slice</span><span class="p">(</span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;core_profiles&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">cp</span><span class="p">,</span><span class="w"> </span><span class="n">twant</span><span class="p">,</span><span class="w"> </span><span class="n">PREVIOUS_INTERP</span><span class="p">)</span>
+
+<span class="k">end program </span><span class="n">load_ids_slice</span>
+</code></pre></div>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_put">
+<em class="property"><span class="pre">subroutine</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_put</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">pulsectx</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">name</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">IDS</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">retstatus</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_put" title="Permalink to this definition">¶</a></dt>
+<dd><p>Write the contents of an IDS to the Database Entry.</p>
+<p>The IDS is written entirely, with all time slices it may contain.</p>
+<p>The IDS object can have none or many empty fields, empty fields are
+ignored and remain empty in the data entry. Some fields are required to
+be filled before calling this method, see <a class="reference internal" href="use_ids.html#mandatory-and-recommended-ids-attributes"><span class="std std-ref">Mandatory and recommended IDS attributes</span></a>.</p>
+<div class="caution admonition">
+<p class="admonition-title">Caution</p>
+<p>The put method deletes any previously existing data within the
+target IDS occurrence in the Database Entry.</p>
+</div>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pulsectx</strong><em> [</em><em>integer</em><em>,</em><em>in</em><em>]</em> :: Data entry context created with
+<a class="reference internal" href="api_dbentry.html#f/_/imas_open" title="f/_/imas_open"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_open()</span></code></a>, <a class="reference internal" href="api_dbentry.html#f/_/imas_open_env" title="f/_/imas_open_env"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_open_env()</span></code></a> or
+<a class="reference internal" href="api_dbentry.html#f/_/imas_create_env" title="f/_/imas_create_env"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_create_env()</span></code></a></p></li>
+<li><p><strong>name</strong><em> [</em><em>character(*)</em><em>,</em><em>in</em><em>]</em> :: name of the ids with optional occurrence
+number, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;core_profiles&quot;</span></code> (for occurrence 0),
+<code class="docutils literal notranslate"><span class="pre">&quot;core_profiles/1&quot;</span></code> (for occurrence 1)</p></li>
+<li><p><strong>IDS</strong> :: IDS object to put</p></li>
+</ul>
+</dd>
+<dt class="field-even">Options<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>retstatus</strong><em> [</em><em>integer</em><em>,</em><em>out</em><em>]</em> :: Status code: <code class="docutils literal notranslate"><span class="pre">0</span></code> on success, <code class="docutils literal notranslate"><span class="pre">&lt;0</span></code> on failure</p>
+</dd>
+<dt class="field-odd">Example <span class="colon">:</span></dt>
+<dd class="field-odd"><div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><code><span class="k">program </span><span class="n">store_ids</span>
+<span class="w">    </span><span class="c">! Make the Access Layer available</span>
+<span class="w">    </span><span class="k">use </span><span class="n">ids_routines</span>
+<span class="w">    </span><span class="k">implicit none</span>
+
+<span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="n">status</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">ids_pf_active</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pf_active</span>
+
+<span class="w">    </span><span class="c">! Create the database entry by providing an IMAS URI</span>
+<span class="w">    </span><span class="k">call </span><span class="n">imas_open</span><span class="p">(</span><span class="s2">&quot;imas:hdf5?path=my-data&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">FORCE_CREATE_PULSE</span><span class="p">,</span><span class="w"> </span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c">! Set the mandatory ids_properties.homogeneous_time field</span>
+<span class="w">    </span><span class="n">pf_active</span><span class="p">%</span><span class="n">ids_properties</span><span class="p">%</span><span class="n">homogeneous_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IDS_TIME_MODE_HOMOGENEOUS</span>
+<span class="w">    </span><span class="c">! Continue filling the pf_active IDS here</span>
+<span class="w">    </span><span class="c">! ...</span>
+
+<span class="w">    </span><span class="c">! Store the pf_active IDS</span>
+<span class="w">    </span><span class="k">call </span><span class="n">ids_put</span><span class="p">(</span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;pf_active&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">pf_active</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c">! Alternatively, store the pf_active IDS as occurrence 1</span>
+<span class="w">    </span><span class="k">call </span><span class="n">ids_put</span><span class="p">(</span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;pf_active/1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">pf_active</span><span class="p">)</span>
+
+<span class="k">end program </span><span class="n">store_ids</span>
+</code></pre></div>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_put_slice">
+<em class="property"><span class="pre">subroutine</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_put_slice</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">pulsectx</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">name</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">IDS</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">retstatus</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_put_slice" title="Permalink to this definition">¶</a></dt>
+<dd><p>Append a time slice of the provided IDS to the Database Entry.</p>
+<p>Time slices must be appended in strictly increasing time order, since
+the Access Layer is not reordering time arrays. Doing otherwise will
+result in non-monotonic time arrays, which will create confusion and
+make subsequent <a class="reference internal" href="#f/_/ids_get_slice" title="f/_/ids_get_slice"><code class="xref f f-func docutils literal notranslate"><span class="pre">ids_get_slice()</span></code></a> commands to fail.</p>
+<p>Although being put progressively time slice by time slice, the final IDS
+must be compliant with the data dictionary. A typical error when
+constructing IDS variables time slice by time slice is to change the
+size of the IDS fields during the time loop, which is not allowed but
+for the children of an array of structure which has time as its
+coordinate.</p>
+<p>The <a class="reference internal" href="#f/_/ids_put_slice" title="f/_/ids_put_slice"><code class="xref f f-func docutils literal notranslate"><span class="pre">ids_put_slice()</span></code></a> command is appending data, so does not modify
+previously existing data within the target IDS occurrence in the Data
+Entry.</p>
+<p>It is possible possible to append several time slices to a node of the
+IDS in one <a class="reference internal" href="#f/_/ids_put_slice" title="f/_/ids_put_slice"><code class="xref f f-func docutils literal notranslate"><span class="pre">ids_put_slice()</span></code></a> call, however the user must ensure that
+the size of the time dimension of the node remains consistent with the
+size of its timebase.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pulsectx</strong><em> [</em><em>integer</em><em>,</em><em>in</em><em>]</em> :: Data entry context created with
+<a class="reference internal" href="api_dbentry.html#f/_/imas_open" title="f/_/imas_open"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_open()</span></code></a>, <a class="reference internal" href="api_dbentry.html#f/_/imas_open_env" title="f/_/imas_open_env"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_open_env()</span></code></a> or
+<a class="reference internal" href="api_dbentry.html#f/_/imas_create_env" title="f/_/imas_create_env"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_create_env()</span></code></a></p></li>
+<li><p><strong>name</strong><em> [</em><em>character(*)</em><em>,</em><em>in</em><em>]</em> :: name of the ids with optional occurrence
+number, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;core_profiles&quot;</span></code> (for occurrence 0),
+<code class="docutils literal notranslate"><span class="pre">&quot;core_profiles/1&quot;</span></code> (for occurrence 1)</p></li>
+<li><p><strong>IDS</strong> :: IDS object to put</p></li>
+</ul>
+</dd>
+<dt class="field-even">Options<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>retstatus</strong><em> [</em><em>integer</em><em>,</em><em>out</em><em>]</em> :: Status code: <code class="docutils literal notranslate"><span class="pre">0</span></code> on success, <code class="docutils literal notranslate"><span class="pre">&lt;0</span></code> on failure</p>
+</dd>
+<dt class="field-odd">Example <span class="colon">:</span></dt>
+<dd class="field-odd"><div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><code><span class="k">program </span><span class="n">store_ids_slice</span>
+<span class="w">    </span><span class="c">! Make the Access Layer available</span>
+<span class="w">    </span><span class="k">use </span><span class="n">ids_routines</span>
+<span class="w">    </span><span class="k">implicit none</span>
+
+<span class="k">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="n">status</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">ids_real</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">t_stop</span><span class="p">,</span><span class="w"> </span><span class="n">dt</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">ids_core_profiles</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">core_profiles</span>
+
+<span class="w">    </span><span class="c">! Create the database entry by providing an IMAS URI</span>
+<span class="w">    </span><span class="k">call </span><span class="n">imas_open</span><span class="p">(</span><span class="s2">&quot;imas:hdf5?path=my-data&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">FORCE_CREATE_PULSE</span><span class="p">,</span><span class="w"> </span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c">! Set the mandatory ids_properties.homogeneous_time field</span>
+<span class="w">    </span><span class="n">core_profiles</span><span class="p">%</span><span class="n">ids_properties</span><span class="p">%</span><span class="n">homogeneous_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IDS_TIME_MODE_HOMOGENEOUS</span>
+<span class="w">    </span><span class="c">! Continue filling the core_profiles IDS with static values here</span>
+<span class="w">    </span><span class="c">! ...</span>
+
+<span class="w">    </span><span class="c">! Allocate time array</span>
+<span class="w">    </span><span class="k">allocate</span><span class="p">(</span><span class="n">core_profiles</span><span class="p">%</span><span class="nb">time</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+
+<span class="w">    </span><span class="c">! Example time integration loop:</span>
+<span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+<span class="w">    </span><span class="n">t_stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="mf">0.0</span>
+<span class="w">    </span><span class="n">dt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span>
+
+<span class="w">    </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="p">.</span><span class="n">lt</span><span class="p">.</span><span class="w"> </span><span class="n">t_stop</span><span class="p">)</span>
+<span class="w">        </span><span class="n">core_profiles</span><span class="p">%</span><span class="nb">time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">/</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">/</span><span class="p">)</span>
+<span class="w">        </span><span class="c">! Fill your time-dependent data in the core_profiles IDS here</span>
+<span class="w">        </span><span class="c">! ...</span>
+
+<span class="w">        </span><span class="c">! Append the current time slice to the data stored on disk</span>
+<span class="w">        </span><span class="k">call </span><span class="n">ids_put_slice</span><span class="p">(</span><span class="n">data_entry</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;core_profiles&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">core_profiles</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dt</span>
+<span class="w">    </span><span class="k">end do</span>
+
+<span class="k">end program </span><span class="n">store_ids_slice</span>
+</code></pre></div>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_copy">
+<em class="property"><span class="pre">subroutine</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_copy</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">struct_in</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">struct_out</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_copy" title="Permalink to this definition">¶</a></dt>
+<dd><p>Create a copy of an IDS or structure inside an IDS.</p>
+<div class="note admonition">
+<p class="admonition-title">Note</p>
+<p>This method can only copy IDSs and structures. See below example on how
+to copy an array of structures.</p>
+</div>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>struct_in</strong> :: IDS or sub-structure to copy from.</p></li>
+<li><p><strong>struct_out</strong> :: IDS or sub-structure to copy to. Must be of the same
+<code class="docutils literal notranslate"><span class="pre">type</span></code> as <code class="docutils literal notranslate"><span class="pre">struct_in</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Example <span class="colon">:</span></dt>
+<dd class="field-even"><div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><code><span class="k">type</span><span class="p">(</span><span class="n">ids_core_profiles</span><span class="p">)</span><span class="w"> </span><span class="n">cp1</span><span class="p">,</span><span class="w"> </span><span class="n">cp2</span><span class="p">;</span>
+
+<span class="c">! Assume cp1 is a filled IDS</span>
+<span class="c">! Copy a structure of cp1 to cp2</span>
+<span class="k">call </span><span class="n">ids_copy</span><span class="p">(</span><span class="n">cp1</span><span class="p">%</span><span class="n">ids_properties</span><span class="p">,</span><span class="w"> </span><span class="n">cp2</span><span class="p">%</span><span class="n">ids_properties</span><span class="p">)</span>
+
+<span class="c">! To copy an array of structures, we need to allocate the aos first</span>
+<span class="k">if </span><span class="nb">associated</span><span class="p">(</span><span class="n">cp1</span><span class="p">%</span><span class="n">profiles_1d</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">    allocate</span><span class="p">(</span><span class="n">cp2</span><span class="p">%</span><span class="n">profiles_1d</span><span class="w"> </span><span class="p">(</span><span class="n">size</span><span class="p">(</span><span class="n">cp1</span><span class="p">%</span><span class="n">profiles_1d</span><span class="p">))</span><span class="w"> </span><span class="p">)</span>
+<span class="w">    </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">(</span><span class="n">cp1</span><span class="p">%</span><span class="n">profiles_1d</span><span class="p">)</span>
+<span class="w">        </span><span class="k">call </span><span class="n">ids_copy</span><span class="p">(</span><span class="n">cp1</span><span class="p">%</span><span class="n">profiles_1d</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">cp2</span><span class="p">%</span><span class="n">profiles_1d</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+<span class="w">    </span><span class="k">enddo</span>
+<span class="k">endif</span>
+
+<span class="c">! Example copying the full IDS</span>
+<span class="k">call </span><span class="n">ids_copy</span><span class="p">(</span><span class="n">cp1</span><span class="p">,</span><span class="w"> </span><span class="n">cp2</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_deallocate">
+<em class="property"><span class="pre">subroutine</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_deallocate</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">struct_in</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_deallocate" title="Permalink to this definition">¶</a></dt>
+<dd><p>Deallocate an IDS.</p>
+<div class="note admonition">
+<p class="admonition-title">Note</p>
+<p>IDS variables are allocated in C (using compatible types) when obtained
+from <a class="reference internal" href="#f/_/ids_get" title="f/_/ids_get"><code class="xref f f-func docutils literal notranslate"><span class="pre">ids_get()</span></code></a> or <a class="reference internal" href="#f/_/ids_get_slice" title="f/_/ids_get_slice"><code class="xref f f-func docutils literal notranslate"><span class="pre">ids_get_slice()</span></code></a> calls of the
+Access-layer, and should be deallocated through a call to
+<a class="reference internal" href="#f/_/ids_deallocate" title="f/_/ids_deallocate"><code class="xref f f-func docutils literal notranslate"><span class="pre">ids_deallocate()</span></code></a>. IDS variables directly allocated in Fortran
+can also be deallocated through <a class="reference internal" href="#f/_/ids_deallocate" title="f/_/ids_deallocate"><code class="xref f f-func docutils literal notranslate"><span class="pre">ids_deallocate()</span></code></a>. But one should
+not mix Fortran allocations on an IDS variable returned by a GET or
+GET_SLICE from the Access-layer, this will cause the
+<a class="reference internal" href="#f/_/ids_deallocate" title="f/_/ids_deallocate"><code class="xref f f-func docutils literal notranslate"><span class="pre">ids_deallocate()</span></code></a> to fail. See <a class="reference internal" href="#f/_/ids_deallocate_struct" title="f/_/ids_deallocate_struct"><code class="xref f f-func docutils literal notranslate"><span class="pre">ids_deallocate_struct()</span></code></a>
+for deallocating a node or sub-structure of an IDS.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>struct_in</strong> :: IDS to deallocate.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_deallocate_struct">
+<em class="property"><span class="pre">subroutine</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_deallocate_struct</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">struct_in</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">c_data</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_deallocate_struct" title="Permalink to this definition">¶</a></dt>
+<dd><p>Deallocate a substructure in an IDS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>struct_in</strong> :: Sub-structure to deallocate.</p></li>
+<li><p><strong>c_data</strong><em> [</em><em>logical</em><em>]</em> :: should be <code class="code docutils literal notranslate"><span class="pre">.true.</span></code> if the data of the IDS (or
+specifically of the targeted substructure) was obtained through the
+Access Layer, and <code class="code docutils literal notranslate"><span class="pre">.false.</span></code> if it was allocated directly in
+Fortran.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_is_valid">
+<em class="property"><span class="pre">function</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_is_valid</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">in</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_is_valid" title="Permalink to this definition">¶</a></dt>
+<dd><p>Verify if a data node is not empty.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>in</strong> :: Data node to verify, supported data types are INT_0D and FLT_0D.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ids_is_valid</strong><em> [</em><em>logical</em><em>]</em> :: <code class="code docutils literal notranslate"><span class="pre">.true.</span></code> if the node is not empty.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_is_defined">
+<em class="property"><span class="pre">function</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_is_defined</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">ids_in</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_is_defined" title="Permalink to this definition">¶</a></dt>
+<dd><p>Verifies if given IDS is ‘defined’ by checking if its field <cite>ids_properties%homogeneous_time</cite> is set</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ids_in</strong> :: IDS to be checked.</p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ids_is_defined</strong><em> [</em><em>logical</em><em>]</em> :: <code class="code docutils literal notranslate"><span class="pre">.true.</span></code> if <cite>ids_properties%homogeneous_time</cite> is set</p>
+</dd>
+<dt class="field-odd">Example <span class="colon">:</span></dt>
+<dd class="field-odd"><div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><code><span class="k">type</span><span class="p">(</span><span class="n">ids_core_profiles</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ids</span>
+<span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">is_defined</span>
+
+<span class="n">is_defined</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ids_is_defined</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="w"> </span><span class="c">! .FALSE.</span>
+
+<span class="c">! Set time mode</span>
+<span class="n">ids</span><span class="p">%</span><span class="n">ids_properties</span><span class="p">%</span><span class="n">homogeneous_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IDS_TIME_MODE_HOMOGENEOUS</span>
+
+<span class="c">! Fill the ids fields with other data</span>
+
+<span class="n">is_defined</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ids_is_defined</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="w"> </span><span class="c">! .TRUE.</span>
+</code></pre></div>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_serialize">
+<em class="property"><span class="pre">subroutine</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_serialize</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">ids_in</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">buffer</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">protocol</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_serialize" title="Permalink to this definition">¶</a></dt>
+<dd><p>Serialize the contents of this IDS into binary data.</p>
+<p>There are currently two different serialization protocols. The ASCII protocol
+serializes the data though the ASCII backend. This is a simpler human readable
+protocol, but it’s also less efficient than the (newer) Flexbuffers protocol.
+The latter is the default and should be preferred.</p>
+<p>The ID of the used serializer protocol is kept in the header of the serialized
+buffer, such that specifying the protocol is not necessary when deserializing.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ids_in</strong> :: IDS to serialize.</p></li>
+<li><p><strong>buffer</strong><em> [</em><em>character(len=1)</em><em>,</em><em>dimension(:), allocatable</em><em>]</em> :: Binary
+representation of this IDS.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Options<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>protocol</strong><em> [</em><em>integer</em><em>]</em> :: <p>Which serialization protocol to use. Available
+options are:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="api_constants.html#f/_/ASCII_SERIALIZER_PROTOCOL" title="f/_/ASCII_SERIALIZER_PROTOCOL"><code class="xref f f-var docutils literal notranslate"><span class="pre">ASCII_SERIALIZER_PROTOCOL</span></code></a></p></li>
+<li><p><a class="reference internal" href="api_constants.html#f/_/FLEXBUFFERS_SERIALIZER_PROTOCOL" title="f/_/FLEXBUFFERS_SERIALIZER_PROTOCOL"><code class="xref f f-var docutils literal notranslate"><span class="pre">FLEXBUFFERS_SERIALIZER_PROTOCOL</span></code></a></p></li>
+<li><p><a class="reference internal" href="api_constants.html#f/_/DEFAULT_SERIALIZER_PROTOCOL" title="f/_/DEFAULT_SERIALIZER_PROTOCOL"><code class="xref f f-var docutils literal notranslate"><span class="pre">DEFAULT_SERIALIZER_PROTOCOL</span></code></a></p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Example <span class="colon">:</span></dt>
+<dd class="field-odd"><div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><code><span class="k">type</span><span class="p">(</span><span class="n">ids_pf_active</span><span class="p">)</span><span class="w"> </span><span class="n">ids</span><span class="p">,</span><span class="w"> </span><span class="n">ids2</span><span class="p">;</span>
+<span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="k">dimension</span><span class="p">(:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">buffer</span>
+<span class="o">//</span><span class="w"> </span><span class="n">populate</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">IDS</span>
+<span class="o">//</span><span class="w"> </span><span class="p">...</span>
+<span class="n">ids_serialize</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span><span class="w"> </span><span class="n">buffer</span><span class="p">)</span>
+
+<span class="o">//</span><span class="w"> </span><span class="n">move</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">binary</span><span class="w"> </span><span class="k">data </span><span class="n">around</span><span class="p">,</span><span class="w"> </span><span class="n">for</span><span class="w"> </span><span class="n">example</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">another</span><span class="w"> </span><span class="n">process</span><span class="w"> </span><span class="n">using</span>
+<span class="o">//</span><span class="w"> </span><span class="k">memory </span><span class="n">communication</span><span class="p">,</span><span class="w"> </span><span class="k">then </span><span class="n">deserialize</span>
+<span class="n">ids_deserialize</span><span class="p">(</span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="n">ids2</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_deserialize">
+<em class="property"><span class="pre">subroutine</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_deserialize</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">buffer</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">ids_out</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_deserialize" title="Permalink to this definition">¶</a></dt>
+<dd><p>Deserialize the provided binary data into an IDS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>buffer</strong><em> [</em><em>character(len=1)</em><em>,</em><em>dimension(:), allocatable</em><em>]</em> :: data representing a serialized IDS.</p></li>
+<li><p><strong>ids_in</strong> :: IDS to store the deserialized data in.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Example <span class="colon">:</span></dt>
+<dd class="field-even"><p>See <a class="reference internal" href="#f/_/ids_serialize" title="f/_/ids_serialize"><code class="xref f f-func docutils literal notranslate"><span class="pre">ids_serialize()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_validate">
+<em class="property"><span class="pre">subroutine</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_validate</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">ids_in</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">status</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">err_msg</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_validate" title="Permalink to this definition">¶</a></dt>
+<dd><p>Validate the coordinate consistency of the data of the ids.</p>
+<p>If an exception is raised (inconsistency of one coordinate) status is returned -1.
+The char array ‘err_msg’ store the explanation as an error message.
+If the data are consistent err_msg is left empty and status = 0.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ids_in</strong> :: IDS to validate.</p></li>
+<li><p><strong>status</strong><em> [</em><em>integer</em><em>]</em> :: final status of the validation</p></li>
+<li><p><strong>err_msg</strong><em> [</em><em>character(len=:)</em><em>,</em><em>dimension(:), allocatable</em><em>]</em> :: Error message if a validation exception is raised.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Example <span class="colon">:</span></dt>
+<dd class="field-even"><div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><code><span class="k">type</span><span class="p">(</span><span class="n">ids_pf_active</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ids</span>
+<span class="kt">character</span><span class="p">(:),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">err_msg</span>
+<span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">status</span>
+
+<span class="o">//</span><span class="w"> </span><span class="n">get</span><span class="w"> </span><span class="nb">or </span><span class="n">populate</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">IDS</span>
+<span class="o">//</span><span class="w"> </span><span class="p">...</span>
+
+<span class="n">ids_validate</span><span class="p">(</span><span class="n">ids</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">err_msg</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="objdesc">
+<dt class="sig sig-object highlight f" id="f/_/ids_get_sample">
+<em class="property"><span class="pre">subroutine</span>&#160; </em><span class="sig-name descname"><span class="pre">ids_get_sample</span></span><span class="sig-paren">(</span><span class="sig-param-decl"><em class="sig-param"><span class="pre">pulsectx</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">name</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">IDS</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">tmin</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">tmax</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">dtime</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">interpolMode</span></em>, </span><span class="sig-param-decl"><em class="sig-param"><span class="pre">status</span></em></span><span class="sig-paren">)</span><a class="headerlink" href="#f/_/ids_get_sample" title="Permalink to this definition">¶</a></dt>
+<dd><p>Read a range of time slices from an IDS in this Database Entry.</p>
+<p>This method has three different modes, depending on the provided arguments:</p>
+<ol class="arabic">
+<li><p>No interpolation. This method is selected when <code class="docutils literal notranslate"><span class="pre">dtime</span></code> is an empty
+vector (<code class="docutils literal notranslate"><span class="pre">size(dtime)</span> <span class="pre">==</span> <span class="pre">0</span></code>) and <code class="docutils literal notranslate"><span class="pre">interpolMode</span></code> is 0.</p>
+<p>This mode returns an IDS object with all constant/static data filled. The
+dynamic data is retrieved for the provided time range [tmin, tmax].</p>
+</li>
+<li><p>Interpolate dynamic data on a uniform time base. This method is selected
+when <code class="docutils literal notranslate"><span class="pre">dtime</span></code> and <code class="docutils literal notranslate"><span class="pre">interpolMode</span></code> are provided.
+<code class="docutils literal notranslate"><span class="pre">dtime</span></code> must be of size 1 (<code class="docutils literal notranslate"><span class="pre">real(ids_real),</span> <span class="pre">dimension(1)</span></code>).</p>
+<p>This mode will generate an IDS with a homogeneous time vector <code class="docutils literal notranslate"><span class="pre">[tmin,</span> <span class="pre">tmin</span>
+<span class="pre">+</span> <span class="pre">dtime,</span> <span class="pre">tmin</span> <span class="pre">+</span> <span class="pre">2*dtime,</span> <span class="pre">...</span></code> up to <code class="docutils literal notranslate"><span class="pre">tmax</span></code>. The chosen interpolation
+method will have no effect on the time vector, but may have an impact on the
+other dynamic values. The returned IDS always has <code class="docutils literal notranslate"><span class="pre">ids_properties.homogeneous_time</span> <span class="pre">=</span> <span class="pre">1</span></code>.</p>
+</li>
+<li><p>Interpolate dynamic data on an explicit time base. This method is selected
+when <code class="docutils literal notranslate"><span class="pre">dtime</span></code> and <code class="docutils literal notranslate"><span class="pre">interpolMode</span></code> are provided.
+<code class="docutils literal notranslate"><span class="pre">dtime</span></code> must be a <code class="docutils literal notranslate"><span class="pre">real(ids_real),</span> <span class="pre">dimension(:)</span></code> of size larger than 1.</p>
+<p>This mode will generate an IDS with a homogeneous time vector equal to
+<code class="docutils literal notranslate"><span class="pre">dtime</span></code>. <code class="docutils literal notranslate"><span class="pre">tmin</span></code> and <code class="docutils literal notranslate"><span class="pre">tmax</span></code> are ignored in this mode.
+The chosen interpolation method will have no effect on the time vector, but
+may have an impact on the other dynamic values. The returned IDS always has <code class="docutils literal notranslate"><span class="pre">ids_properties.homogeneous_time</span> <span class="pre">=</span> <span class="pre">1</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">param integer pulsectx [in]<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Data entry context created with
+<a class="reference internal" href="api_dbentry.html#f/_/imas_open" title="f/_/imas_open"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_open()</span></code></a>, <a class="reference internal" href="api_dbentry.html#f/_/imas_open_env" title="f/_/imas_open_env"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_open_env()</span></code></a> or <a class="reference internal" href="api_dbentry.html#f/_/imas_create_env" title="f/_/imas_create_env"><code class="xref f f-func docutils literal notranslate"><span class="pre">imas_create_env()</span></code></a></p>
+</dd>
+<dt class="field-even">param character(*) name [in]<span class="colon">:</span></dt>
+<dd class="field-even"><p>name of the ids with optional occurrence
+number, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;core_profiles&quot;</span></code> (for occurrence 0), <code class="docutils literal notranslate"><span class="pre">&quot;core_profiles/1&quot;</span></code> (for occurrence 1)</p>
+</dd>
+<dt class="field-odd">param IDS [out]<span class="colon">:</span></dt>
+<dd class="field-odd"><p>IDS object to put</p>
+</dd>
+<dt class="field-even">param tmin [in]<span class="colon">:</span></dt>
+<dd class="field-even"><p>Lower bound of the requested time range</p>
+</dd>
+<dt class="field-odd">param tmax [in]<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Upper bound of the requested time range, must be larger than or equal to <code class="docutils literal notranslate"><span class="pre">tmin</span></code></p>
+</dd>
+<dt class="field-even">param dtime [in]<span class="colon">:</span></dt>
+<dd class="field-even"><p>Interval to use when interpolating, must be a real(ids_real), dimension(:)
+containing an explicit time base to interpolate.</p>
+</dd>
+<dt class="field-odd">param interpolMode [in]<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Interpolation method to use. Available options:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CLOSEST_INTERP</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PREVIOUS_INTERP</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LINEAR_INTERP</span></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">option integer status [out]<span class="colon">:</span></dt>
+<dd class="field-even"><p>Status code: <code class="docutils literal notranslate"><span class="pre">0</span></code> on success, <code class="docutils literal notranslate"><span class="pre">&lt;0</span></code> on failure</p>
+</dd>
+</dl>
+</li>
+</ol>
+</dd></dl>
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+          <a href="#" class="md-top md-icon" data-md-component="top" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+            Back to top
+          </a>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+    <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      
+        
+        <a href="api_dbentry.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Data entry API" rel="prev">
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              Data entry API
+            </div>
+          </div>
+        </a>
+      
+      
+        
+        <a href="api_constants.html" class="md-footer__link md-footer__link--next" aria-label="Next: IMAS constants" rel="next">
+          <div class="md-footer__title">
+            <div class="md-ellipsis">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              IMAS constants
+            </div>
+          </div>
+          <div class="md-footer__button md-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  
+  
+  
+  <div class="md-footer-meta md-typeset">
+    
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-footer-copyright__highlight">
+        &#169; Copyright 2026, ITER Organization.
+        
+    </div>
+  
+    Created using
+    <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
+    6.2.1.
+     and
+    <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
+  
+</div>
+      
+    </div>
+    
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": ".", "features": ["navigation.sections", "navigation.instant", "navigation.top", "toc.follow", "toc.sticky", "announce.dismiss"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.config.lang": "en", "search.config.pipeline": "trimmer, stopWordFilter", "search.config.separator": "[\\s\\-]+", "search.placeholder": "Search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version.title": "Select version"}, "version": {"provider": "mike", "staticVersions": null, "versionPath": "../versions.js"}}</script>
+    
+      
+        <script src="_static/sphinx_immaterial_theme.f9d9eeeb247ace16c.min.js"></script>
+    
+  </body>
+</html>
